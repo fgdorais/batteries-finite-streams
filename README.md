@@ -36,7 +36,9 @@ rev = "main"
 ```
 
 The `main` branch tracks the Lean toolchain of Batteries `main`. The `nightly-testing` branch
-tracks Batteries `nightly-testing`.
+tracks the copy of Batteries in
+[leanprover/downstream-lean4](https://github.com/leanprover/downstream-lean4) at its `green`
+branch, and that branch's Lean nightly.
 
 ## Acknowledgements
 
