@@ -13,9 +13,9 @@ Finite streams, stream combinators and stream iterators for Lean 4, as a Batteri
   never skip, via `Std.Stream.iter`, with lemmas to transfer `toList`, `toArray` and `length`.
   Finiteness is the same notion on both sides: `Std.Stream.WellFounded` corresponds to
   `Std.Iterators.Finite`, and `Std.Stream.Finite s` to accessibility of `Std.Stream.iter s`.
-- `BatteriesFiniteStreams.Reads` defines `Std.Stream.Reads s xs t` (reading `xs` from `s` leaves
-  `t`), with lemmas relating it to `Stream.drop`, `Finite.toList` and `Finite.foldl`, and to byte
-  offsets of string slice positions.
+- `BatteriesFiniteStreams.Yields` defines `Std.Stream.Yields s xs t` (`s` yields `xs`, then
+  continues as `t`), with lemmas relating it to `Stream.take`, `Stream.drop`, `Finite.toList` and
+  `Finite.foldl`, and to byte offsets of string slice positions.
 
 ```lean
 import BatteriesFiniteStreams

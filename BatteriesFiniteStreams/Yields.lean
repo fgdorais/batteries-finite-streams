@@ -8,29 +8,29 @@ module
 public import BatteriesFiniteStreams.Finite
 public import Batteries.Data.Stream
 
-/-! # Reading from Streams
+/-! # Values Yielded by Streams
 
-`Std.Stream.Reads s xs t` holds when reading the values `xs` from the stream `s` leaves the
-stream `t`. This module provides basic lemmas about `Reads`, and specializations to lists and to
-positions in string slices.
+`Std.Stream.Yields s xs t` holds when the stream `s` yields the values `xs` and then continues as
+the stream `t`. This module provides basic lemmas about `Yields`, and specializations to lists and
+to positions in string slices.
 -/
 
 namespace Std.Stream
 
-/-- `Reads s xs t` holds when reading the values `xs` from the stream `s` leaves the stream `t`. -/
-public inductive Reads [Stream σ α] : σ → List α → σ → Prop
-  /-- Reading nothing leaves the stream unchanged. -/
-  | nil (s : σ) : Reads s [] s
-  /-- Read one value, then the rest. -/
-  | cons : next? s = some (x, s') → Reads s' xs t → Reads s (x :: xs) t
+/-- `Yields s xs t` holds when the stream `s` yields the values `xs` and then continues as `t`. -/
+public inductive Yields [Stream σ α] : σ → List α → σ → Prop
+  /-- Yielding nothing leaves the stream unchanged. -/
+  | nil (s : σ) : Yields s [] s
+  /-- Yield one value, then the rest. -/
+  | cons : next? s = some (x, s') → Yields s' xs t → Yields s (x :: xs) t
 
-public theorem Reads.append [Stream σ α] {s t u : σ} (h₁ : Reads s xs t) (h₂ : Reads t ys u) :
-    Reads s (xs ++ ys) u := by
+public theorem Yields.append [Stream σ α] {s t u : σ} (h₁ : Yields s xs t) (h₂ : Yields t ys u) :
+    Yields s (xs ++ ys) u := by
   induction h₁ with
   | nil => exact h₂
   | cons h _ ih => exact .cons h (ih h₂)
 
-public theorem Reads.drop [Stream σ α] {s t : σ} (h : Reads s xs t) (n : Nat) :
+public theorem Yields.drop [Stream σ α] {s t : σ} (h : Yields s xs t) (n : Nat) :
     Stream.drop s (xs.length + n) = Stream.drop t n := by
   induction h with
   | nil => simp
@@ -38,12 +38,12 @@ public theorem Reads.drop [Stream σ α] {s t : σ} (h : Reads s xs t) (n : Nat)
     rw [List.length_cons, Nat.add_right_comm, Stream.drop, h₁]
     exact ih
 
-public theorem Reads.eq_drop [Stream σ α] {s t : σ} (h : Reads s xs t) :
+public theorem Yields.eq_drop [Stream σ α] {s t : σ} (h : Yields s xs t) :
     t = Stream.drop s xs.length := by
   have := h.drop 0; rw [Nat.add_zero] at this; exact this.symm
 
-public theorem Reads.split [Stream σ α] {s t : σ} {xs ys : List α} (h : Reads s (xs ++ ys) t) :
-    Reads s xs (Stream.drop s xs.length) ∧ Reads (Stream.drop s xs.length) ys t := by
+public theorem Yields.split [Stream σ α] {s t : σ} {xs ys : List α} (h : Yields s (xs ++ ys) t) :
+    Yields s xs (Stream.drop s xs.length) ∧ Yields (Stream.drop s xs.length) ys t := by
   induction xs generalizing s with
   | nil => exact ⟨.nil _, h⟩
   | cons x xs ih =>
@@ -55,7 +55,25 @@ public theorem Reads.split [Stream σ α] {s t : σ} {xs ys : List α} (h : Read
       rw [hd]
       exact ⟨.cons h₁ ih₁, ih₂⟩
 
-public theorem Reads.list {l t : List α} (h : Reads l xs t) : l = xs ++ t := by
+public theorem yields_iff_take [Stream σ α] {s t : σ} {xs : List α} :
+    Yields s xs t ↔ Stream.take s xs.length = (xs, t) := by
+  induction xs generalizing s with
+  | nil => exact ⟨fun h => by cases h; rfl, fun h => by cases h; exact .nil _⟩
+  | cons x xs ih =>
+    constructor
+    · intro h
+      cases h with
+      | cons h₁ h₂ => simp [Stream.take, h₁, ih.1 h₂]
+    · intro h
+      simp only [List.length_cons, Stream.take] at h
+      split at h
+      · cases h
+      · next y s' hs =>
+        simp only [Prod.mk.injEq, List.cons.injEq] at h
+        obtain ⟨⟨rfl, h₁⟩, h₂⟩ := h
+        exact .cons hs (ih.2 (Prod.ext h₁ h₂))
+
+public theorem Yields.list {l t : List α} (h : Yields l xs t) : l = xs ++ t := by
   induction h with
   | nil => rfl
   | @cons l x l' xs t h₁ _ ih =>
@@ -65,7 +83,7 @@ public theorem Reads.list {l t : List α} (h : Reads l xs t) : l = xs ++ t := by
       obtain ⟨rfl, rfl⟩ := h₁
       rw [ih, List.cons_append]
 
-public theorem Reads.toList [HasNextRelation σ α] {s t : σ} (h : Reads s xs t) :
+public theorem Yields.toList [HasNextRelation σ α] {s t : σ} (h : Yields s xs t) :
     ∀ [Stream.Finite s] [Stream.Finite t], Finite.toList s = xs ++ Finite.toList t := by
   induction h with
   | nil => intros; rfl
@@ -97,7 +115,7 @@ public theorem next?_pos_eq_some {s : Slice} {p q : s.Pos} :
     Std.Stream.next? p = some (x, q) ↔ ∃ h : p ≠ s.endPos, p.get h = x ∧ p.next h = q := by
   simp only [Std.Stream.next?]; split <;> simp_all
 
-public theorem Pos.reads_offset {s : Slice} {p q : s.Pos} (h : Reads p xs q) :
+public theorem Pos.yields_offset {s : Slice} {p q : s.Pos} (h : Yields p xs q) :
     q.offset.byteIdx = p.offset.byteIdx + (xs.map Char.utf8Size).sum := by
   induction h with
   | nil => simp
@@ -106,24 +124,24 @@ public theorem Pos.reads_offset {s : Slice} {p q : s.Pos} (h : Reads p xs q) :
     rw [ih, Pos.byteIdx_offset_next]
     simp [Nat.add_assoc]
 
-public theorem Pos.le_of_reads {s : Slice} {p q : s.Pos} (h : Reads p xs q) : p ≤ q := by
-  rw [Slice.Pos.le_iff, Pos.Raw.le_iff, reads_offset h]
+public theorem Pos.le_of_yields {s : Slice} {p q : s.Pos} (h : Yields p xs q) : p ≤ q := by
+  rw [Slice.Pos.le_iff, Pos.Raw.le_iff, yields_offset h]
   exact Nat.le_add_right ..
 
-public theorem Pos.reads_toList {s : Slice} (p : s.Pos) :
-    Reads p (Finite.toList p) s.endPos := by
+public theorem Pos.yields_toList {s : Slice} (p : s.Pos) :
+    Yields p (Finite.toList p) s.endPos := by
   match h : Std.Stream.next? p with
   | none =>
     rw [Finite.toList_none h, next?_pos_eq_none.1 h]
     exact .nil _
   | some (x, q) =>
     rw [Finite.toList_some h]
-    exact .cons h (reads_toList q)
+    exact .cons h (yields_toList q)
 termination_by Finite.wrap p
 
 public theorem utf8ByteSize_eq_sum (s : Slice) :
     s.utf8ByteSize = ((Finite.toList s.startPos).map Char.utf8Size).sum := by
-  have := Pos.reads_offset (Pos.reads_toList s.startPos)
+  have := Pos.yields_offset (Pos.yields_toList s.startPos)
   rwa [offset_endPos, byteIdx_rawEndPos, offset_startPos, Pos.Raw.byteIdx_zero,
     Nat.zero_add] at this
 
@@ -147,7 +165,7 @@ public theorem le_drop {s : Slice} (p : s.Pos) (n : Nat) : p ≤ Std.Stream.drop
     rw [Std.Stream.drop]
     split
     · exact Slice.Pos.le_refl _
-    · next q h => exact Slice.Pos.le_trans (Pos.le_of_reads (.cons h (.nil _))) (ih q)
+    · next q h => exact Slice.Pos.le_trans (Pos.le_of_yields (.cons h (.nil _))) (ih q)
 
 public theorem drop_le_drop {s : Slice} (p : s.Pos) (h : m ≤ n) :
     Std.Stream.drop p m ≤ Std.Stream.drop p n := by
