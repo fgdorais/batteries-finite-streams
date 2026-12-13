@@ -113,6 +113,23 @@ public instance : Stream.WellFounded Substring.Raw Char :=
       exact Char.utf8Size_pos _
     · contradiction
 
+/-- Stream of the characters of a slice `s`, starting from a position in `s`. -/
+public instance (s : String.Slice) : Stream s.Pos Char where
+  next? p := if h : p = s.endPos then none else some (p.get h, p.next h)
+
+public instance (s : String.Slice) : Stream.WellFounded s.Pos Char :=
+  .ofMeasure (fun p => s.utf8ByteSize - p.offset.byteIdx) <| by
+    intro p q _ h
+    simp only [next?] at h
+    split at h
+    · contradiction
+    · next hp =>
+      cases h
+      have := String.Slice.Pos.byteIdx_offset_le_utf8ByteSize (p := p.next hp)
+      rw [String.Slice.Pos.byteIdx_offset_next] at this ⊢
+      have := Char.utf8Size_pos (p.get hp)
+      lia
+
 public instance (α) : Stream.WellFounded (Subarray α) α :=
   .ofMeasure (fun s => s.stop - s.start) <| by
     intro s _ _ h

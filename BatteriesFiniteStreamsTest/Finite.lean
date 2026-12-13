@@ -87,3 +87,6 @@ termination_by Std.Stream.Finite.wrap s
 #guard sumWF [1, 2, 3] == 6
 #guard sumFinite [1, 2, 3] == 6
 #guard sumFinite (Test.mk true 4) == 6
+
+#guard Std.Stream.Finite.toList "héllo".toSlice.startPos == "héllo".toList
+#guard Std.Stream.Finite.toList ("abc".toSlice.drop 1).startPos == ['b', 'c']
