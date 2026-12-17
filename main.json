@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "repo": "fgdorais/batteries-finite-streams",
+ "branch": "main",
+ "sha": "8fc9f17372a4d1b1f47cf4e4c83b9797d9f1d194",
+ "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/49948490601",
+ "time": "2026-12-17T01:13:18+00:00",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "packages": [
+  {
+   "name": "batteries",
+   "url": "https://github.com/leanprover-community/batteries",
+   "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+   "inputRev": "main",
+   "subDir": null
+  }
+ ],
+ "modules": [
+  "BatteriesFiniteStreams",
+  "BatteriesFiniteStreams.Combinators",
+  "BatteriesFiniteStreams.Finite",
+  "BatteriesFiniteStreams.Iterator",
+  "BatteriesFiniteStreams.Yields",
+  "BatteriesFiniteStreamsTest",
+  "BatteriesFiniteStreamsTest.Combinators",
+  "BatteriesFiniteStreamsTest.Finite",
+  "BatteriesFiniteStreamsTest.Iterator"
+ ],
+ "declarations": {
+  "count": 214,
+  "sha256": "5b220e72f4980d372199fb66c75633133343df92da2763bda99ec9c38e9f484b",
+  "file": "main.decls.txt"
+ }
+}
