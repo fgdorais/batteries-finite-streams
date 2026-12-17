@@ -1,3 +1,4 @@
+False.elim.congr_simp	17928695229163381197
 Nats
 Nats.casesOn
 Nats.ctorIdx
@@ -26,7 +27,6 @@ Std.Iterators.Types.StreamIterator.noConfusionType
 Std.Iterators.Types.StreamIterator.rec
 Std.Iterators.Types.StreamIterator.recOn
 Std.Iterators.Types.StreamIterator.stepOf	5222220025222222975
-Std.Iterators.Types.StreamIterator.stepOf.congr_simp	3834948549174056098
 Std.Iterators.Types.StreamIterator.stream
 Std.Legacy.Range.mk.congr_simp	17780116474258762644
 Std.Stream.Concat
@@ -57,9 +57,7 @@ Std.Stream.Finite.acc	11060766242347386314
 Std.Stream.Finite.acc_iter	12059211688065914042
 Std.Stream.Finite.casesOn
 Std.Stream.Finite.foldl	5471564395047512108
-Std.Stream.Finite.foldl.congr_simp	1405447109184443538
 Std.Stream.Finite.foldlM	12133662878250342026
-Std.Stream.Finite.foldlM.congr_simp	13492419059255558833
 Std.Stream.Finite.foldlM_none	10958741648421770355
 Std.Stream.Finite.foldlM_some	8099058544522335618
 Std.Stream.Finite.foldl_eq_foldl_toList	5456516054505523152
@@ -72,7 +70,6 @@ Std.Stream.Finite.foldrM_some	18191944659410977016
 Std.Stream.Finite.foldr_none	7348553607760861369
 Std.Stream.Finite.foldr_some	14193604713166204239
 Std.Stream.Finite.length	1080047494705885065
-Std.Stream.Finite.length.congr_simp	12596256388667433085
 Std.Stream.Finite.length_list	2919504537657583776
 Std.Stream.Finite.length_none	4922110540347601414
 Std.Stream.Finite.length_some	14079758411999792986
@@ -82,13 +79,11 @@ Std.Stream.Finite.ofSome	3058659203268876876
 Std.Stream.Finite.rec
 Std.Stream.Finite.recOn
 Std.Stream.Finite.toArray	5491777800889468274
-Std.Stream.Finite.toArray.congr_simp	13070323916853985430
 Std.Stream.Finite.toArray_list	17338282699843813831
 Std.Stream.Finite.toArray_none	16809745525059600048
 Std.Stream.Finite.toArray_some	12973662161116088695
 Std.Stream.Finite.toArray_toList	537899792994111497
 Std.Stream.Finite.toList	17758471343720493494
-Std.Stream.Finite.toList.congr_simp	18382411190152903453
 Std.Stream.Finite.toList_list	8860110558073887119
 Std.Stream.Finite.toList_none	4283217803784371712
 Std.Stream.Finite.toList_some	3449244731348580251
