@@ -1,151 +1,192 @@
-False.elim.congr_simp
+False.elim.congr_simp	17928695229163381197
 Nats
+Nats.casesOn
+Nats.ctorIdx
 Nats.mk
-Nats.mk.inj
-Nats.mk.injEq
-Nats.mk.sizeOf_spec
+Nats.mk.inj	2559275680812494301
+Nats.mk.injEq	10874342471789595881
+Nats.mk.noConfusion
+Nats.mk.sizeOf_spec	5050785615782172522
 Nats.n
+Nats.noConfusion
 Nats.noConfusionType
 Nats.rec
+Nats.recOn
 Std.Iterators.Types.StreamIterator
 Std.Iterators.Types.StreamIterator.IsPlausibleStep
+Std.Iterators.Types.StreamIterator.casesOn
+Std.Iterators.Types.StreamIterator.ctorIdx
 Std.Iterators.Types.StreamIterator.mk
-Std.Iterators.Types.StreamIterator.mk.inj
-Std.Iterators.Types.StreamIterator.mk.injEq
-Std.Iterators.Types.StreamIterator.mk.sizeOf_spec
-Std.Iterators.Types.StreamIterator.nextAtIdx?
+Std.Iterators.Types.StreamIterator.mk.inj	7351168729422883096
+Std.Iterators.Types.StreamIterator.mk.injEq	7400655377713857394
+Std.Iterators.Types.StreamIterator.mk.noConfusion
+Std.Iterators.Types.StreamIterator.mk.sizeOf_spec	1905307821439767346
+Std.Iterators.Types.StreamIterator.nextAtIdx?	8403831138797494885
+Std.Iterators.Types.StreamIterator.noConfusion
 Std.Iterators.Types.StreamIterator.noConfusionType
 Std.Iterators.Types.StreamIterator.rec
-Std.Iterators.Types.StreamIterator.stepOf
-Std.Iterators.Types.StreamIterator.stepOf.congr_simp
+Std.Iterators.Types.StreamIterator.recOn
+Std.Iterators.Types.StreamIterator.stepOf	5222220025222222975
 Std.Iterators.Types.StreamIterator.stream
-Std.Legacy.Range.mk.congr_simp
+Std.Legacy.Range.mk.congr_simp	17780116474258762644
 Std.Stream.Concat
+Std.Stream.Concat.casesOn
 Std.Stream.Concat.concat
-Std.Stream.Concat.concat.inj
-Std.Stream.Concat.concat.injEq
-Std.Stream.Concat.concat.sizeOf_spec
+Std.Stream.Concat.concat.elim
+Std.Stream.Concat.concat.inj	174610837147745846
+Std.Stream.Concat.concat.injEq	11284387322775584935
+Std.Stream.Concat.concat.noConfusion
+Std.Stream.Concat.concat.sizeOf_spec	1371854343736639933
+Std.Stream.Concat.ctorElim
 Std.Stream.Concat.ctorElimType
-Std.Stream.Concat.finite
-Std.Stream.Concat.finite_snd
+Std.Stream.Concat.ctorIdx
+Std.Stream.Concat.finite	13037968883101439514
+Std.Stream.Concat.finite_snd	2893009003897629494
+Std.Stream.Concat.noConfusion
 Std.Stream.Concat.noConfusionType
 Std.Stream.Concat.rec
+Std.Stream.Concat.recOn
 Std.Stream.Concat.snd
-Std.Stream.Concat.snd.inj
-Std.Stream.Concat.snd.injEq
-Std.Stream.Concat.snd.sizeOf_spec
+Std.Stream.Concat.snd.elim
+Std.Stream.Concat.snd.inj	280532213448751137
+Std.Stream.Concat.snd.injEq	11922750839138714384
+Std.Stream.Concat.snd.noConfusion
+Std.Stream.Concat.snd.sizeOf_spec	1929315094653273205
 Std.Stream.Finite
-Std.Stream.Finite.acc
-Std.Stream.Finite.acc_iter
-Std.Stream.Finite.foldl
-Std.Stream.Finite.foldl.congr_simp
-Std.Stream.Finite.foldlM
-Std.Stream.Finite.foldlM.congr_simp
-Std.Stream.Finite.foldlM_none
-Std.Stream.Finite.foldlM_some
-Std.Stream.Finite.foldl_eq_foldl_toList
-Std.Stream.Finite.foldl_none
-Std.Stream.Finite.foldl_some
-Std.Stream.Finite.foldr
-Std.Stream.Finite.foldrM
-Std.Stream.Finite.foldrM_none
-Std.Stream.Finite.foldrM_some
-Std.Stream.Finite.foldr_none
-Std.Stream.Finite.foldr_some
-Std.Stream.Finite.length
-Std.Stream.Finite.length.congr_simp
-Std.Stream.Finite.length_list
-Std.Stream.Finite.length_none
-Std.Stream.Finite.length_some
+Std.Stream.Finite.acc	11060766242347386314
+Std.Stream.Finite.acc_iter	12059211688065914042
+Std.Stream.Finite.casesOn
+Std.Stream.Finite.foldl	5471564395047512108
+Std.Stream.Finite.foldlM	12133662878250342026
+Std.Stream.Finite.foldlM_none	10958741648421770355
+Std.Stream.Finite.foldlM_some	8099058544522335618
+Std.Stream.Finite.foldl_eq_foldl_toList	5456516054505523152
+Std.Stream.Finite.foldl_none	16952224226922304776
+Std.Stream.Finite.foldl_some	12894209467412674781
+Std.Stream.Finite.foldr	16339702855994830568
+Std.Stream.Finite.foldrM	5243301057058665666
+Std.Stream.Finite.foldrM_none	11684467681580156352
+Std.Stream.Finite.foldrM_some	18191944659410977016
+Std.Stream.Finite.foldr_none	7348553607760861369
+Std.Stream.Finite.foldr_some	14193604713166204239
+Std.Stream.Finite.length	1080047494705885065
+Std.Stream.Finite.length_list	2919504537657583776
+Std.Stream.Finite.length_none	4922110540347601414
+Std.Stream.Finite.length_some	14079758411999792986
 Std.Stream.Finite.mk
-Std.Stream.Finite.ofNext
-Std.Stream.Finite.ofSome
+Std.Stream.Finite.ofNext	1261339261286528359
+Std.Stream.Finite.ofSome	3058659203268876876
 Std.Stream.Finite.rec
-Std.Stream.Finite.toArray
-Std.Stream.Finite.toArray.congr_simp
-Std.Stream.Finite.toArray_list
-Std.Stream.Finite.toArray_none
-Std.Stream.Finite.toArray_some
-Std.Stream.Finite.toArray_toList
-Std.Stream.Finite.toList
-Std.Stream.Finite.toList.congr_simp
-Std.Stream.Finite.toList.congr_simp
-Std.Stream.Finite.toList.congr_simp
-Std.Stream.Finite.toList_list
-Std.Stream.Finite.toList_none
-Std.Stream.Finite.toList_some
+Std.Stream.Finite.recOn
+Std.Stream.Finite.toArray	5491777800889468274
+Std.Stream.Finite.toArray_list	17338282699843813831
+Std.Stream.Finite.toArray_none	16809745525059600048
+Std.Stream.Finite.toArray_some	12973662161116088695
+Std.Stream.Finite.toArray_toList	537899792994111497
+Std.Stream.Finite.toList	17758471343720493494
+Std.Stream.Finite.toList_list	8860110558073887119
+Std.Stream.Finite.toList_none	4283217803784371712
+Std.Stream.Finite.toList_some	3449244731348580251
 Std.Stream.Finite.wrap
 Std.Stream.HasNextRelation
+Std.Stream.HasNextRelation.casesOn
+Std.Stream.HasNextRelation.ctorIdx
 Std.Stream.HasNextRelation.mk
+Std.Stream.HasNextRelation.mk.noConfusion
+Std.Stream.HasNextRelation.noConfusion
 Std.Stream.HasNextRelation.noConfusionType
 Std.Stream.HasNextRelation.rec
+Std.Stream.HasNextRelation.recOn
 Std.Stream.HasNextRelation.rel
-Std.Stream.HasNextRelation.rel_of_next?_eq_some
+Std.Stream.HasNextRelation.rel_of_next?_eq_some	1953257017113570017
 Std.Stream.HasNextRelation.toStream
 Std.Stream.Join
-Std.Stream.Join.Next
-Std.Stream.Join.finite_cons
+Std.Stream.Join.Next	16349777882933201266
+Std.Stream.Join.casesOn
+Std.Stream.Join.ctorIdx
+Std.Stream.Join.finite_cons	8653715849643649023
 Std.Stream.Join.join
-Std.Stream.Join.join.inj
-Std.Stream.Join.join.injEq
-Std.Stream.Join.join.sizeOf_spec
-Std.Stream.Join.next?
+Std.Stream.Join.join.inj	11585090785612574370
+Std.Stream.Join.join.injEq	13209297145368245483
+Std.Stream.Join.join.noConfusion
+Std.Stream.Join.join.sizeOf_spec	6892798617877458704
+Std.Stream.Join.next?	10876678552223474933
+Std.Stream.Join.noConfusion
 Std.Stream.Join.noConfusionType
 Std.Stream.Join.rec
+Std.Stream.Join.recOn
 Std.Stream.Join.streams
 Std.Stream.Map
+Std.Stream.Map.casesOn
+Std.Stream.Map.ctorIdx
 Std.Stream.Map.mk
-Std.Stream.Map.mk.inj
-Std.Stream.Map.mk.injEq
-Std.Stream.Map.mk.sizeOf_spec
+Std.Stream.Map.mk.inj	5005957565899788233
+Std.Stream.Map.mk.injEq	13017748089563233767
+Std.Stream.Map.mk.noConfusion
+Std.Stream.Map.mk.sizeOf_spec	3303252839055030586
+Std.Stream.Map.noConfusion
 Std.Stream.Map.noConfusionType
 Std.Stream.Map.rec
+Std.Stream.Map.recOn
 Std.Stream.Map.stream
 Std.Stream.Next
 Std.Stream.TakeUpTo
+Std.Stream.TakeUpTo.casesOn
+Std.Stream.TakeUpTo.ctorIdx
 Std.Stream.TakeUpTo.fuel
+Std.Stream.TakeUpTo.noConfusion
 Std.Stream.TakeUpTo.noConfusionType
 Std.Stream.TakeUpTo.rec
+Std.Stream.TakeUpTo.recOn
 Std.Stream.TakeUpTo.stream
 Std.Stream.TakeUpTo.takeUpTo
-Std.Stream.TakeUpTo.takeUpTo.inj
-Std.Stream.TakeUpTo.takeUpTo.injEq
-Std.Stream.TakeUpTo.takeUpTo.sizeOf_spec
+Std.Stream.TakeUpTo.takeUpTo.inj	5408675183772751701
+Std.Stream.TakeUpTo.takeUpTo.injEq	223560042577501901
+Std.Stream.TakeUpTo.takeUpTo.noConfusion
+Std.Stream.TakeUpTo.takeUpTo.sizeOf_spec	14689747548627897504
 Std.Stream.WellFounded
+Std.Stream.WellFounded.casesOn
+Std.Stream.WellFounded.ctorIdx
 Std.Stream.WellFounded.mk
+Std.Stream.WellFounded.mk.noConfusion
+Std.Stream.WellFounded.noConfusion
 Std.Stream.WellFounded.noConfusionType
 Std.Stream.WellFounded.ofMeasure
 Std.Stream.WellFounded.ofRelation
 Std.Stream.WellFounded.rec
+Std.Stream.WellFounded.recOn
 Std.Stream.WellFounded.toHasNextRelation
 Std.Stream.WellFounded.toWellFoundedRelation
-Std.Stream.WellFounded.wf
+Std.Stream.WellFounded.wf	11690618184724951248
 Std.Stream.Yields
-Std.Stream.Yields.append
+Std.Stream.Yields.append	11793402058288500241
 Std.Stream.Yields.below
+Std.Stream.Yields.below.casesOn
 Std.Stream.Yields.below.cons
 Std.Stream.Yields.below.nil
 Std.Stream.Yields.below.rec
-Std.Stream.Yields.brecOn
+Std.Stream.Yields.brecOn	280285118178269835
+Std.Stream.Yields.casesOn
 Std.Stream.Yields.cons
-Std.Stream.Yields.drop
-Std.Stream.Yields.eq_drop
-Std.Stream.Yields.list
+Std.Stream.Yields.drop	14683395670791034073
+Std.Stream.Yields.eq_drop	717848712556275644
+Std.Stream.Yields.list	2623255073004974895
 Std.Stream.Yields.nil
 Std.Stream.Yields.rec
-Std.Stream.Yields.split
-Std.Stream.Yields.toList
-Std.Stream.acc_iter_iff
+Std.Stream.Yields.recOn
+Std.Stream.Yields.split	15870828689822236693
+Std.Stream.Yields.toList	8442409527208105224
+Std.Stream.acc_iter_iff	14802493423985825994
 Std.Stream.defaultNextRelation
-Std.Stream.finite_defaultNextRelation_iff
-Std.Stream.finite_streamIterator_iff
+Std.Stream.finite_defaultNextRelation_iff	5155383247955754918
+Std.Stream.finite_streamIterator_iff	12669240476631798026
 Std.Stream.instConcat
-Std.Stream.instFinite
-Std.Stream.instFiniteJoinJoinNil
-Std.Stream.instFiniteMapMap
-Std.Stream.instFiniteProdMk
-Std.Stream.instFiniteProdMk_1
-Std.Stream.instFiniteStreamIteratorId
+Std.Stream.instFinite	5567723037837692131
+Std.Stream.instFiniteJoinJoinNil	7059931215621256746
+Std.Stream.instFiniteMapMap	7031403285180025281
+Std.Stream.instFiniteProdMk	3988976559498946831
+Std.Stream.instFiniteProdMk_1	6969178910322004367
+Std.Stream.instFiniteStreamIteratorId	16265469376430764821
 Std.Stream.instHasNextRelationConcat
 Std.Stream.instHasNextRelationJoin
 Std.Stream.instHasNextRelationMap
@@ -156,7 +197,7 @@ Std.Stream.instIteratorStreamIteratorId
 Std.Stream.instJoin
 Std.Stream.instMap
 Std.Stream.instPosChar_batteriesFiniteStreams
-Std.Stream.instProductiveStreamIteratorId
+Std.Stream.instProductiveStreamIteratorId	5738380994972309944
 Std.Stream.instWellFoundedByteSliceUInt8
 Std.Stream.instWellFoundedConcat
 Std.Stream.instWellFoundedIterOfFiniteOfIteratorAccessId
@@ -170,48 +211,55 @@ Std.Stream.instWellFoundedRangeNat
 Std.Stream.instWellFoundedRawChar
 Std.Stream.instWellFoundedSubarray
 Std.Stream.instWellFoundedTakeUpTo
-Std.Stream.isPlausibleSuccessorOf_iter_iff
+Std.Stream.isPlausibleSuccessorOf_iter_iff	3037403658091049853
 Std.Stream.iter
-Std.Stream.length_iter
+Std.Stream.length_iter	13165861681975196389
 Std.Stream.map
-Std.Stream.next?_join_cons_eq_of_next?_eq_none
-Std.Stream.next?_join_cons_eq_some_of_next?_eq_some
-Std.Stream.next?_join_nil_eq_none
-Std.Stream.next?_map_eq_none_of_next?_eq_none
-Std.Stream.next?_map_eq_some_of_next?_eq_some
-Std.Stream.next?_takeUpTo_succ
-Std.Stream.next?_takeUpTo_zero
-Std.Stream.next_of_next?_eq_some
-Std.Stream.step_iter_of_next?_eq_none
-Std.Stream.step_iter_of_next?_eq_some
-Std.Stream.toArray_iter
-Std.Stream.toList_iter
-Std.Stream.yields_iff_take
-String.Slice.Pos.le_of_yields
-String.Slice.Pos.yields_offset
-String.Slice.Pos.yields_toList
-String.Slice.drop_le_drop
-String.Slice.le_drop
-String.Slice.next?_pos_eq_none
-String.Slice.next?_pos_eq_some
-String.Slice.utf8ByteSize_eq_sum
-String.Slice.utf8ByteSize_eq_zero_iff
+Std.Stream.next?_join_cons_eq_of_next?_eq_none	12241506257245127934
+Std.Stream.next?_join_cons_eq_some_of_next?_eq_some	4329124700566187932
+Std.Stream.next?_join_nil_eq_none	2549976263504225992
+Std.Stream.next?_map_eq_none_of_next?_eq_none	6245025981047201836
+Std.Stream.next?_map_eq_some_of_next?_eq_some	506312688483635738
+Std.Stream.next?_takeUpTo_succ	17995268343503287911
+Std.Stream.next?_takeUpTo_zero	10577133837135220620
+Std.Stream.next_of_next?_eq_some	3205436681189066464
+Std.Stream.step_iter_of_next?_eq_none	8266965930078579297
+Std.Stream.step_iter_of_next?_eq_some	5665055328458712347
+Std.Stream.toArray_iter	2237175025801487545
+Std.Stream.toList_iter	14357268547251816093
+Std.Stream.yields_iff_take	3626425254469949400
+String.Slice.Pos.le_of_yields	7621900782948249291
+String.Slice.Pos.yields_offset	8881583803236943933
+String.Slice.Pos.yields_toList	11106144281748834345
+String.Slice.drop_le_drop	12989550675836229997
+String.Slice.le_drop	10031010793622593806
+String.Slice.next?_pos_eq_none	9264584386573818765
+String.Slice.next?_pos_eq_some	8469362773370916073
+String.Slice.utf8ByteSize_eq_sum	9195048539867188006
+String.Slice.utf8ByteSize_eq_zero_iff	6256774792298877415
 Test
-Test.acc
+Test.acc	1024486756737916856
+Test.casesOn
+Test.ctorIdx
 Test.decr
 Test.mk
-Test.mk.inj
-Test.mk.injEq
-Test.mk.sizeOf_spec
+Test.mk.inj	15758353909603035855
+Test.mk.injEq	10757054531222250323
+Test.mk.noConfusion
+Test.mk.sizeOf_spec	545187117185702045
+Test.noConfusion
 Test.noConfusionType
 Test.rec
+Test.recOn
 Test.val
-instFiniteTestNatMkTrue
+instFiniteTestNatMkTrue	11871719178417749315
 instHasNextRelationTestNat
 instReprTest
 instReprTest.repr
 instStreamNatsNat
 instStreamTestNat
 sumFinite
+sumFinite.eq_def	18365443348437245407
 sumFor
 sumWF
+sumWF.eq_def	10431543294950580820
