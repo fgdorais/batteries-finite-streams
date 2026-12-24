@@ -89,6 +89,7 @@ Std.Stream.Finite.toList_none	4283217803784371712
 Std.Stream.Finite.toList_some	3449244731348580251
 Std.Stream.Finite.wrap
 Std.Stream.HasNextRelation
+Std.Stream.HasNextRelation.Rel
 Std.Stream.HasNextRelation.casesOn
 Std.Stream.HasNextRelation.ctorIdx
 Std.Stream.HasNextRelation.mk
@@ -97,8 +98,7 @@ Std.Stream.HasNextRelation.noConfusion
 Std.Stream.HasNextRelation.noConfusionType
 Std.Stream.HasNextRelation.rec
 Std.Stream.HasNextRelation.recOn
-Std.Stream.HasNextRelation.rel
-Std.Stream.HasNextRelation.rel_of_next?_eq_some	1953257017113570017
+Std.Stream.HasNextRelation.rel_of_next?_eq_some	15481502874323799673
 Std.Stream.HasNextRelation.toStream
 Std.Stream.Join
 Std.Stream.Join.Next	16349777882933201266
@@ -157,7 +157,7 @@ Std.Stream.WellFounded.rec
 Std.Stream.WellFounded.recOn
 Std.Stream.WellFounded.toHasNextRelation
 Std.Stream.WellFounded.toWellFoundedRelation
-Std.Stream.WellFounded.wf	11690618184724951248
+Std.Stream.WellFounded.wellFounded	10031571457340833819
 Std.Stream.Yields
 Std.Stream.Yields.append	11793402058288500241
 Std.Stream.Yields.below
