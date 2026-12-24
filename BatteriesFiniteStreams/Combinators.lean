@@ -32,7 +32,7 @@ export TakeUpTo (takeUpTo)
 attribute [inherit_doc TakeUpTo] takeUpTo
 
 public instance [Stream σ α] : Stream.WellFounded (TakeUpTo σ α) α := {
-  measure TakeUpTo.fuel with
+  WellFoundedRelation.measure TakeUpTo.fuel with
   next?
   | ⟨0, _⟩ => none
   | ⟨f+1, s⟩ => match next? s with
@@ -87,7 +87,7 @@ public theorem next?_map_eq_none_of_next?_eq_none [Stream σ α] {s : σ} {f : �
   simp [next?, h]
 
 public instance (f : α → β) [HasNextRelation σ α] : HasNextRelation (Map f σ) β where
-  rel | ⟨s⟩, ⟨s'⟩ => Next s s'
+  Rel | ⟨s⟩, ⟨s'⟩ => Next s s'
   rel_of_next?_eq_some {s _ s'} h := by
     simp only [next?] at h
     match s, s' with
@@ -98,10 +98,10 @@ public instance (f : α → β) [HasNextRelation σ α] : HasNextRelation (Map f
 
 public instance [HasNextRelation σ α] (f : α → β) (s : σ) [Stream.Finite s] :
     Stream.Finite (map f s) where
-  acc := InvImage.accessible Map.stream Finite.acc
+  acc := Acc.invImage Map.stream Finite.acc
 
 public instance [Stream.WellFounded σ α] (f : α → β) : Stream.WellFounded (Map f σ) β where
-  wf := InvImage.wf Map.stream WellFounded.wf
+  wellFounded := WellFounded.invImage Map.stream WellFounded.wellFounded
 
 /-! ## Concat -/
 
@@ -137,7 +137,7 @@ public instance [Stream σ α] [Stream τ α] : Stream (Concat σ τ α) α wher
 
 public instance [HasNextRelation σ α] [HasNextRelation τ α] :
     HasNextRelation (Concat σ τ α) α where
-  rel
+  Rel
   | concat s₁ t₁, concat s₂ t₂ => Next s₁ s₂ ∧ t₁ = t₂
   | .snd t₁, concat _ t₂ | .snd t₁, .snd t₂ => Next t₁ t₂
   | concat _ _, .snd _ => False
@@ -162,9 +162,9 @@ public protected theorem Concat.finite_snd [HasNextRelation σ α] [HasNextRelat
   apply Finite.mk
   apply Acc.intro
   intro
-  | concat _ _, hn => simp [Next, HasNextRelation.rel] at hn
+  | concat _ _, hn => simp [Next, HasNextRelation.Rel] at hn
   | .snd t', hn =>
-    simp only [Next, HasNextRelation.rel] at hn
+    simp only [Next, HasNextRelation.Rel] at hn
     have : Stream.Finite t' := .ofNext hn
     have := Concat.finite_snd (σ := σ) (α := α) t'
     exact Finite.acc
@@ -178,13 +178,13 @@ public protected theorem Concat.finite [HasNextRelation σ α] [HasNextRelation 
   apply Acc.intro
   intro
   | concat s' t', hn =>
-    simp only [Next, HasNextRelation.rel] at hn
+    simp only [Next, HasNextRelation.Rel] at hn
     have : Stream.Finite s' := .ofNext hn.1
     have := Concat.finite s' t
     rw [hn.2]
     exact Finite.acc
   | .snd t', hn =>
-    simp only [Next, HasNextRelation.rel] at hn
+    simp only [Next, HasNextRelation.Rel] at hn
     have : Stream.Finite t' := .ofNext hn
     exact Finite.acc (s := (.snd t' : Concat σ τ α))
 termination_by Finite.wrap s
@@ -192,7 +192,7 @@ decreasing_by exact hn.1
 
 public instance [Stream.WellFounded σ α] [Stream.WellFounded τ α] :
     Stream.WellFounded (Concat σ τ α) α where
-  wf := .intro fun
+  wellFounded := .intro fun
     | concat _ _ => Finite.acc
     | .snd _ => Finite.acc
 
@@ -263,14 +263,14 @@ private theorem Join.next_of_next?_eq_some [HasNextRelation σ α]
       simp [hs, Join.next_of_next?_eq_some h]
 
 public instance [HasNextRelation σ α] : HasNextRelation (Join σ α) α where
-  rel := Join.Next
+  Rel := Join.Next
   rel_of_next?_eq_some h := by exact Join.next_of_next?_eq_some h
 
 public instance [HasNextRelation σ α] : Stream.Finite (join (σ := σ) (α := α) []) where
   acc := by
     apply Acc.intro
     intro _ h
-    simp [Next, HasNextRelation.rel, Join.Next] at h
+    simp [Next, HasNextRelation.Rel, Join.Next] at h
 
 @[instance]
 public protected theorem Join.finite_cons [HasNextRelation σ α] (s : σ) (l : List σ)
@@ -279,7 +279,7 @@ public protected theorem Join.finite_cons [HasNextRelation σ α] (s : σ) (l : 
   apply Acc.intro
   intro
   | join l', h =>
-    simp only [Stream.Next, HasNextRelation.rel] at h
+    simp only [Stream.Next, HasNextRelation.Rel] at h
     rw [Join.Next.eq_def] at h
     simp only at h
     split at h
@@ -298,7 +298,7 @@ termination_by Finite.wrap s
 decreasing_by exact h.2
 
 public instance [Stream.WellFounded σ α] : Stream.WellFounded (Join σ α) α where
-  wf := .intro fun
+  wellFounded := .intro fun
     | join l => by
       induction l with
       | nil => exact Finite.acc
@@ -318,7 +318,7 @@ Finite.toList ([1,2,3], ['a','b','c','d','e']) = [(1, 'a'), (2, 'b'), (3, 'c')]
 
 public instance [HasNextRelation σ α] [HasNextRelation τ β] :
     HasNextRelation (σ × τ) (α × β) where
-  rel | (s₁, t₁), (s₂, t₂) => Next s₁ s₂ ∧ Next t₁ t₂
+  Rel | (s₁, t₁), (s₂, t₂) => Next s₁ s₂ ∧ Next t₁ t₂
   rel_of_next?_eq_some {p₁ _ p₂} h := by
     simp only [next?] at h
     match p₁, p₂ with
@@ -331,18 +331,18 @@ public instance [HasNextRelation σ α] [HasNextRelation τ β] :
 
 public instance [HasNextRelation σ α] [HasNextRelation τ β] {s : σ} {t : τ}
     [Stream.Finite s] : Stream.Finite (s, t) where
-  acc := Subrelation.accessible (fun h => h.1) (InvImage.accessible Prod.fst Finite.acc)
+  acc := Acc.subrelation (fun h => h.1) (Acc.invImage Prod.fst Finite.acc)
 
 public instance [HasNextRelation σ α] [HasNextRelation τ β] {s : σ} {t : τ}
     [Stream.Finite t] : Stream.Finite (s, t) where
-  acc := Subrelation.accessible (fun h => h.2) (InvImage.accessible Prod.snd Finite.acc)
+  acc := Acc.subrelation (fun h => h.2) (Acc.invImage Prod.snd Finite.acc)
 
 public instance [Stream.WellFounded σ α] [HasNextRelation τ β] :
     Stream.WellFounded (σ × τ) (α × β) where
-  wf := .intro fun (_, _) => Finite.acc
+  wellFounded := .intro fun (_, _) => Finite.acc
 
 public instance [HasNextRelation σ α] [Stream.WellFounded τ β] :
     Stream.WellFounded (σ × τ) (α × β) where
-  wf := .intro fun (_, _) => Finite.acc
+  wellFounded := .intro fun (_, _) => Finite.acc
 
 end Std.Stream
