@@ -16,7 +16,7 @@ instance : Std.Stream Test Nat where
       none
 
 instance : Std.Stream.HasNextRelation Test Nat where
-  rel s t := t.decr → s.decr ∧ s.val < t.val
+  Rel s t := t.decr → s.decr ∧ s.val < t.val
   rel_of_next?_eq_some := by
     intro _ _ _ h
     simp only [Std.Stream.next?] at h

@@ -104,7 +104,7 @@ public theorem step_iter_of_next?_eq_none [Stream σ α] {s : σ}
   exact this _ rfl h
 
 public instance [Stream σ α] : Productive (StreamIterator σ α) Id where
-  wf := ⟨fun _ => ⟨_, fun _ h => nomatch h⟩⟩
+  wellFounded := ⟨fun _ => ⟨_, fun _ h => nomatch h⟩⟩
 
 @[always_inline, inline]
 public instance [Stream σ α] [Monad n] : IteratorLoop (StreamIterator σ α) Id n :=
@@ -131,8 +131,8 @@ public instance [Stream σ α] : IteratorAccess (StreamIterator σ α) Id where
 
 public instance (σ α) [wf : Stream.WellFounded σ α] :
     Iterators.Finite (StreamIterator σ α) Id where
-  wf := by
-    refine Subrelation.wf ?_ (InvImage.wf (·.internalState.stream) wf.wf)
+  wellFounded := by
+    refine WellFounded.subrelation ?_ (WellFounded.invImage (·.internalState.stream) wf.wellFounded)
     intro _ _ ⟨step, heq, h⟩
     match step, heq, h with
     | .yield _ _, rfl, h => exact next_of_next?_eq_some h
@@ -150,10 +150,10 @@ termination_by s.finitelyManySkips
 
 public instance [Iterator α Id β] [Iterators.Finite α Id] [IteratorAccess α Id] :
     Stream.WellFounded (Iter (α := α) β) β where
-  rel t s := ∃ v, IterM.IsPlausibleNthOutputStep 0 s.toIterM (IterStep.yield t.toIterM v)
-  wf := by
-    exact Subrelation.wf finite_rel_of_isPlausibleNthOutputStep_zero <|
-      InvImage.wf _ WellFoundedRelation.wf
+  Rel t s := ∃ v, IterM.IsPlausibleNthOutputStep 0 s.toIterM (IterStep.yield t.toIterM v)
+  wellFounded := by
+    exact WellFounded.subrelation finite_rel_of_isPlausibleNthOutputStep_zero <|
+      WellFounded.invImage _ WellFoundedRelation.wellFounded
   rel_of_next?_eq_some {s _ _} h := by
     simp only [next?] at h
     split at h
@@ -221,7 +221,7 @@ public theorem acc_iter_iff [Stream σ α] {s : σ} :
 /-- The iterator of a finite stream is accessible for the successor relation. -/
 public theorem Finite.acc_iter [HasNextRelation σ α] (s : σ) [Stream.Finite s] :
     Acc Iter.IsPlausibleSuccessorOf (iter s) :=
-  acc_iter_iff.2 <| Subrelation.accessible (fun ⟨_, h⟩ => next_of_next?_eq_some h) Finite.acc
+  acc_iter_iff.2 <| Acc.subrelation (fun ⟨_, h⟩ => next_of_next?_eq_some h) Finite.acc
 
 public theorem finite_defaultNextRelation_iff [Stream σ α] {s : σ} :
     @Stream.Finite σ α (defaultNextRelation σ) s ↔ Acc Iter.IsPlausibleSuccessorOf (iter s) :=
@@ -232,7 +232,7 @@ public theorem finite_streamIterator_iff [Stream σ α] :
       _root_.WellFounded (fun t s : σ => ∃ x, next? s = some (x, t)) := by
   constructor
   · intro _
-    exact ⟨fun s => acc_iter_iff.1 (Iterators.Finite.wf_of_id.apply (iter s))⟩
+    exact ⟨fun s => acc_iter_iff.1 (Iterators.Finite.wellFounded_of_id.acc (iter s))⟩
   · intro h
     let _ : Stream.WellFounded σ α := @WellFounded.ofRelation _ _ _ ⟨_, h⟩ fun h => ⟨_, h⟩
     infer_instance

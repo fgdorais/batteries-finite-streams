@@ -55,18 +55,18 @@ namespace Std.Stream
 /-- Class to define the next relation of a stream type. -/
 public class HasNextRelation (σ : Type _) (α : outParam <| Type _) extends Stream σ α where
   /-- Next relation for a stream type `σ`. -/
-  rel : σ → σ → Prop -- named `rel` to match `WellFoundedRelation`
+  Rel : σ → σ → Prop -- named `Rel` to match `WellFoundedRelation`
   /-- The next relation extends the default one. -/
-  rel_of_next?_eq_some : next? s = some (x, t) → rel t s
+  rel_of_next?_eq_some : next? s = some (x, t) → Rel t s
 
 /-- Default next relation for a stream type. -/
 public instance (priority := low) defaultNextRelation (σ) [Stream σ α] :
     HasNextRelation σ α where
-  rel t s := ∃ x, next? s = some (x, t)
+  Rel t s := ∃ x, next? s = some (x, t)
   rel_of_next?_eq_some h := ⟨_, h⟩
 
 /-- Next relation for a stream. -/
-public abbrev Next [HasNextRelation σ α] : σ → σ → Prop := HasNextRelation.rel
+public abbrev Next [HasNextRelation σ α] : σ → σ → Prop := HasNextRelation.Rel
 
 public theorem next_of_next?_eq_some [HasNextRelation σ α] {s t : σ} :
     next? s = some (x, t) → Next t s := HasNextRelation.rel_of_next?_eq_some
@@ -78,14 +78,14 @@ public protected class WellFounded.{u, v} (σ : Type u) (α : outParam <| Type v
 /-- Defines a well-founded stream type instance from a well-founded relation. -/
 @[expose, instance_reducible] public def WellFounded.ofRelation.{u, v} [Stream.{u, v} σ α]
     [inst : WellFoundedRelation σ]
-    (h : {s t : σ} → {x : α} → next? s = some (x, t) → WellFoundedRelation.rel t s) :
+    (h : {s t : σ} → {x : α} → next? s = some (x, t) → WellFoundedRelation.Rel t s) :
     Stream.WellFounded σ α := { inst with rel_of_next?_eq_some := h }
 
 /-- Defines a well-founded stream type instance from a measure. -/
 @[expose, instance_reducible] public def WellFounded.ofMeasure.{u, v} [Stream.{u, v} σ α]
     (f : σ → Nat)
     (h : {s t : σ} → {x : α} → next? s = some (x, t) → f t < f s) :
-    Stream.WellFounded σ α := { measure f with rel_of_next?_eq_some := h }
+    Stream.WellFounded σ α := { WellFoundedRelation.measure f with rel_of_next?_eq_some := h }
 
 /- Prove termination goals `Next t s` for `termination_by s` on a well-founded stream type, given a
 hypothesis `next? s = some (x, t)` in context. -/
@@ -177,7 +177,7 @@ public protected class Finite [HasNextRelation σ α] (s : σ) : Prop where
   acc : Acc Next s
 
 public instance [Stream.WellFounded σ α] (s : σ) : Stream.Finite s where
-  acc := match WellFounded.wf (σ := σ) with | ⟨h⟩ => h s
+  acc := (WellFounded.wellFounded (σ := σ)).acc s
 
 namespace Finite
 
