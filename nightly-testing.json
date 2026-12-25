@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-finite-streams",
  "branch": "nightly-testing",
- "sha": "dd45d104445eb1fe914ccc0382b30def20706519",
- "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51703136089",
- "time": "2026-12-25T01:39:55+00:00",
+ "sha": "324e3108e8323ee3e0cccecf6b2b38713307ec37",
+ "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51741737460",
+ "time": "2026-12-25T06:45:23+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-24",
  "packages": [
   {
