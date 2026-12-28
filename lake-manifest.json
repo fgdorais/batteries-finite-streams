@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": "batteries",
    "scope": "",
-   "rev": "5e8f4373bbf39acfdd9666a5b3782ab5b775438f",
+   "rev": "8bf1e83943dafebe387454166e21dfe632a9b1e2",
    "name": "batteries",
    "manifestFile": "lake-manifest.json",
    "inputRev": "green",
